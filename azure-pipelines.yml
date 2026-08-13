@@ -1,0 +1,19 @@
+trigger:
+  - master
+  - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  buildConfiguration: 'Release'
+  HEADLESS: 'true'
+
+steps:
+  - task: UseDotNet@2
+    inputs:
+      packageType: 'sdk'
+      version: '8.x'
+
+  - script: dotnet test --configuration $(buildConfiguration) --logger trx
+    displayName: 'Run Reqnroll Selenium tests'

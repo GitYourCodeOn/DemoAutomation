@@ -1,0 +1,33 @@
+name: E2E
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Run Reqnroll Selenium tests
+        env:
+          HEADLESS: 'true'
+        run: dotnet test --configuration Release --logger 'trx;LogFileName=e2e.trx'
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: demoautomation-test-results
+          path: |
+            **/*.trx
+            **/FailScreenshots/**
+          if-no-files-found: ignore
