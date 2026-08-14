@@ -1,4 +1,4 @@
-# DemoAutomation
+# C# Reqnroll + Selenium shop e2e
 
 BDD UI framework for an e-commerce shop, written in C# with Reqnroll (SpecFlow successor), NUnit, Selenium 4 and the page object model.
 
